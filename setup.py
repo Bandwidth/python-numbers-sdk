@@ -10,7 +10,7 @@ with open('README.md', 'r', encoding='utf-8') as fh:
 with open('requirements.txt') as f:
     REQUIRES = f.read().splitlines()
 
-PYTHON_REQUIRES = ">=3.7"
+PYTHON_REQUIRES = ">=3.8"
 
 setup(
     name=NAME,
