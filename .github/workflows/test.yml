@@ -25,8 +25,20 @@ jobs:
         runs-on: ${{ matrix.os }}
         strategy:
             matrix:
-                os: [ windows-2022, windows-2025, ubuntu-22.04, ubuntu-24.04, ubuntu-latest ]
+                os:
+                    [
+                        windows-2022,
+                        windows-2025,
+                        ubuntu-22.04,
+                        ubuntu-24.04,
+                        ubuntu-latest,
+                    ]
                 python-version: ["3.8", "3.9", "3.10", "3.11", "3.12"]
+                exclude:
+                    - os: ubuntu-latest
+                      python-version: "3.8"
+                    - os: ubuntu-latest
+                      python-version: "3.9"
             fail-fast: false
         env:
             PYTHON_VERSION: ${{ matrix.python-version }}
@@ -34,10 +46,10 @@ jobs:
 
         steps:
             - name: Checkout
-              uses: actions/checkout@v6
+              uses: actions/checkout@v7
 
             - name: Set up Python
-              uses: actions/setup-python@v5
+              uses: actions/setup-python@v7
               with:
                   python-version: ${{ matrix.python-version }}
 
